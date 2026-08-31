@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROY | Optimización integral de un curso en Canvas</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--pink:#FF0050;--pink-soft:#FFF0F5;--dark:#171416;--dark2:#231F20;--wine:#54152B;--border:#E9E1E4;--success:#138A5B}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--dark2);font-family:Arial,Helvetica,sans-serif;line-height:1.5}button,input,textarea,select{font:inherit}
+#proy{width:100%;max-width:1400px;margin:0 auto;padding:0 0 38px;overflow:hidden}.container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{position:relative;overflow:hidden;padding:56px 0 82px;color:#fff;background:radial-gradient(circle at 90% 10%,rgba(255,0,80,.24),transparent 34%),radial-gradient(circle at 8% 100%,rgba(115,22,54,.42),transparent 38%),linear-gradient(125deg,#151314 0%,#241B1F 52%,#4A1026 100%)}
+.hero:before{content:"";position:absolute;width:380px;height:380px;right:-115px;top:-165px;border:2px solid rgba(255,255,255,.08);border-radius:50%}.hero:after{content:"";position:absolute;width:195px;height:195px;right:55px;top:-50px;border:1px solid rgba(255,0,80,.22);border-radius:50%}
+.pattern{position:absolute;left:24px;top:22px;width:105px;height:75px;opacity:.4;background-image:radial-gradient(circle,#FF0050 1.6px,transparent 1.7px);background-size:16px 16px}.hero-content{position:relative;z-index:2;max-width:1000px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;padding:8px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;font-weight:800;letter-spacing:1.05px;text-transform:uppercase}.dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,0,80,.14)}
+.hero h1{max-width:1050px;margin:0 0 16px;font-size:clamp(36px,5.2vw,58px);line-height:1.06;font-weight:900;letter-spacing:-1.6px}.hero h1 span{color:var(--pink)}.hero p{max-width:920px;margin:0;color:rgba(255,255,255,.84);font-size:17px;line-height:1.6}
+.progress-wrap{position:relative;z-index:4;max-width:1180px;margin:-38px auto 28px;padding:0 24px}.progress-card{padding:20px 24px;border:1px solid rgba(255,255,255,.12);border-radius:16px;color:#fff;background:radial-gradient(circle at 96% 10%,rgba(255,0,80,.22),transparent 38%),linear-gradient(135deg,#211D1F,#331421);box-shadow:0 14px 30px rgba(35,31,32,.18)}.progress-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:10px}.progress-label{font-size:13px;font-weight:800}.progress-step{color:#FF91B2;font-size:12px;font-weight:800}.track{height:9px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.15)}.fill{width:20%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),#FF8EB1);transition:width .3s ease}
+.panel{display:none;animation:fade .25s ease}.panel.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.card{margin-bottom:24px;overflow:hidden;border:1px solid var(--border);border-radius:17px;background:#fff;box-shadow:0 12px 28px rgba(35,31,32,.07)}.card-head{position:relative;overflow:hidden;padding:25px 28px;color:#fff;background:radial-gradient(circle at 95% 0,rgba(255,0,80,.23),transparent 37%),linear-gradient(130deg,#211D1F 0%,#421123 100%)}.badge{display:inline-block;margin-bottom:8px;padding:6px 12px;border-radius:999px;background:var(--pink);font-size:11px;font-weight:900;letter-spacing:1px}.card-head h2{margin:0;font-size:28px;line-height:1.2}.card-body{padding:26px 28px 30px}
+.intro{margin-bottom:20px;padding:18px 20px;border-left:6px solid var(--pink);border-radius:0 13px 13px 0;background:linear-gradient(90deg,#FFF0F5,#FFF9FB)}.intro p{margin:0;color:#433B3E;font-size:15px;line-height:1.58}.privacy{margin-bottom:20px;padding:14px 16px;border:1px solid #F0D8A6;border-left:6px solid #D89100;border-radius:10px;color:#664800;background:#FFF9EA;font-size:13px;line-height:1.5}
+.section-title{display:flex;align-items:center;gap:11px;margin:24px 0 12px;font-size:20px}.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;background:var(--pink);font-size:13px;box-shadow:0 0 0 5px rgba(255,0,80,.08)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.info{padding:17px;border:1px solid #EFE4E8;border-radius:13px;background:#fff;box-shadow:0 6px 15px rgba(35,31,32,.045)}.info strong{display:block;margin-bottom:6px;color:var(--pink);font-size:15px}.info p{margin:0;color:#5F575A;font-size:13px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin-bottom:15px}.field.full{grid-column:1/-1}.field label{display:block;margin-bottom:7px;color:#30282C;font-size:13px;font-weight:800}.req{color:var(--pink)}.field input,.field textarea,.field select{width:100%;border:1px solid #DCCFD4;border-radius:10px;background:#fff;color:#2F292B;outline:none}.field input,.field select{min-height:45px;padding:10px 12px}.field textarea{min-height:88px;padding:12px;resize:vertical;line-height:1.5}.field textarea.compact{min-height:72px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,0,80,.08)}
+.evidence{margin-bottom:20px;overflow:hidden;border:1px solid #E8DEE2;border-radius:15px;background:#fff;box-shadow:0 8px 20px rgba(35,31,32,.05)}.ev-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 20px;color:#fff;background:linear-gradient(130deg,#231F20,#4A1026)}.ev-head small{display:block;margin-bottom:4px;color:#FF9DBA;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.ev-head h3{margin:0;font-size:19px}.chip{padding:5px 9px;border-radius:999px;background:var(--pink);font-size:10px;font-weight:900}.ev-body{padding:18px}
+.upload{position:relative;min-height:150px;display:flex;align-items:center;justify-content:center;padding:18px;border:2px dashed #D9C8CF;border-radius:12px;background:#FCFAFB;text-align:center;cursor:pointer}.upload:hover,.upload.dragover{border-color:var(--pink);background:#FFF6F9}.upload input{position:absolute;width:1px;height:1px;opacity:0}.empty strong{display:block;margin-bottom:5px;font-size:15px}.empty span{display:block;color:#6B6265;font-size:12px;line-height:1.45}.preview{display:none;width:100%}.preview.show{display:block}.preview img{display:block;width:100%;max-height:330px;object-fit:contain;border:1px solid #E1D8DB;border-radius:9px}.preview-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.mini{min-height:32px;padding:6px 10px;border:1px solid #DDD1D5;border-radius:7px;background:#fff;cursor:pointer;font-size:11px;font-weight:800}.mini.danger{border-color:#F0BBCB;color:#8B2946;background:#FFF6F8}
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.check{display:flex;align-items:flex-start;gap:9px;padding:13px;border:1px solid #E7DDE1;border-radius:10px;background:#fff;color:#4E4749;font-size:12.5px;line-height:1.45;cursor:pointer}.check input{margin-top:3px;accent-color:var(--pink)}
+.summary{margin:14px 0 20px;padding:17px 18px;border:1px solid #F0DDE4;border-radius:13px;background:linear-gradient(135deg,#FFF7FA,#FFFFFF)}.summary strong{display:block;margin-bottom:8px;color:#231F20;font-size:16px}.summary p{margin:0;color:#554E51;font-size:13px;line-height:1.55;white-space:pre-line}
+.note{margin-top:16px;padding:14px 16px;border:1px solid #F3D5E0;border-radius:10px;background:#FFF5F8;color:#55484D;font-size:13px}.actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 22px;border:0;border-radius:10px;cursor:pointer;text-decoration:none;font-size:14px;font-weight:900;transition:.2s ease}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.btn:disabled:hover{transform:none;box-shadow:none}.primary{color:#fff;background:linear-gradient(135deg,#FF0050,#E00046);box-shadow:0 9px 20px rgba(255,0,80,.2)}.secondary{color:#231F20;border:1px solid #D9CDD1;background:#fff}.download{min-width:270px;color:#fff;background:linear-gradient(135deg,#138A5B,#0B6843);box-shadow:0 9px 20px rgba(19,138,91,.18)}
+.complete{padding:32px;border-radius:17px;text-align:center;color:#fff;background:radial-gradient(circle at 15% 90%,rgba(255,0,80,.16),transparent 35%),radial-gradient(circle at 90% 10%,rgba(255,0,80,.24),transparent 35%),linear-gradient(135deg,#171416,#4A1026)}.complete-icon{display:flex;align-items:center;justify-content:center;width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:var(--pink);font-size:30px;font-weight:900;box-shadow:0 0 0 8px rgba(255,0,80,.14)}.complete h2{margin:0 0 10px;font-size:29px}.complete p{max-width:780px;margin:0 auto 20px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.55}.alert{display:none;max-width:850px;margin:20px auto 0;padding:16px 18px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.5}.alert.show{display:block}.error{display:none;margin:0 0 16px;padding:13px 15px;border-left:5px solid var(--pink);border-radius:0 9px 9px 0;color:#6A1734;background:#FFF0F5;font-size:13px;font-weight:700}.error.show{display:block}
+@media(max-width:850px){.grid3,.form-grid,.check-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(max-width:600px){.container,.progress-wrap{padding-left:16px;padding-right:16px}.hero{padding:44px 0 70px}.hero h1{font-size:35px}.hero p{font-size:16px}.card-head,.card-body{padding:22px 19px}.card-head h2{font-size:24px}.ev-head{flex-direction:column}.actions{flex-direction:column-reverse}.btn{width:100%}.complete{padding:28px 18px}}
+.complete .btn{width:auto!important;min-width:0;max-width:100%}
+</style>
+</head>
+<body>
+<div id="proy">
+
+<header class="hero"><div class="pattern"></div><div class="container"><div class="hero-content">
+<div class="eyebrow"><span class="dot"></span>PROYECTO FINAL</div>
+<h1>Optimización integral de un <span>curso en Canvas</span></h1>
+<p>Presenta evidencias de un curso real intervenido y demuestra cómo integraste organización, actividades, evaluación, comunicación y monitoreo para mejorar la experiencia de aprendizaje.</p>
+</div></div></header>
+
+<div class="progress-wrap"><div class="progress-card"><div class="progress-top"><span class="progress-label">Progreso del proyecto final</span><span class="progress-step" id="progressLabel">Paso 1 de 5</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div></div>
+
+<main class="container">
+
+<section class="panel active" data-step="1"><div class="card"><div class="card-head"><span class="badge">PASO 01</span><h2>Datos del curso y alcance de la optimización</h2></div><div class="card-body">
+<div class="intro"><p><strong>Propósito:</strong> demostrar, mediante evidencias de un curso real, cómo aplicaste de forma integrada lo desarrollado durante el curso Canvas LMS para docentes.</p></div>
+<div class="privacy"><strong>Protege la información de tus estudiantes.</strong> Antes de cargar una captura, oculta o recorta nombres, fotografías, correos, calificaciones u otros datos personales.</div>
+
+<h3 class="section-title"><span class="num">01</span>Datos del participante y del curso</h3>
+<div class="error" id="identityError">Completa todos los datos y selecciona al menos tres aspectos optimizados.</div>
+<div class="form-grid">
+<div class="field"><label>Nombres <span class="req">*</span></label><input id="nombres" type="text" placeholder="Escribe tus nombres"></div>
+<div class="field"><label>Apellidos <span class="req">*</span></label><input id="apellidos" type="text" placeholder="Escribe tus apellidos"></div>
+<div class="field full"><label>Correo electrónico <span class="req">*</span></label><input id="correo" type="email" placeholder="nombre@correo.com"></div>
+<div class="field"><label>Nombre del curso <span class="req">*</span></label><input id="curso" type="text" placeholder="Ej. Gestión de proyectos"></div>
+<div class="field"><label>Asignatura o área <span class="req">*</span></label><input id="area" type="text" placeholder="Ej. Negocios, Diseño, Tecnología..."></div>
+<div class="field full"><label>Breve contexto del curso <span class="req">*</span></label><textarea id="contexto" placeholder="Describe brevemente el curso y a quién está dirigido."></textarea></div>
+</div>
+
+<h3 class="section-title"><span class="num">02</span>¿Qué aspectos optimizaste?</h3>
+<div class="check-grid">
+<label class="check"><input type="checkbox" class="scope" value="Organización y navegación">Organización y navegación.</label>
+<label class="check"><input type="checkbox" class="scope" value="Actividades y consignas">Actividades y consignas.</label>
+<label class="check"><input type="checkbox" class="scope" value="Comunicación y acompañamiento">Comunicación y acompañamiento.</label>
+<label class="check"><input type="checkbox" class="scope" value="Evaluación y rúbricas">Evaluación y rúbricas.</label>
+<label class="check"><input type="checkbox" class="scope" value="Analítica y monitoreo">Analítica y monitoreo.</label>
+</div>
+
+<div class="actions"><span></span><button class="btn primary" id="nextStep1" type="button" onclick="nextStep()" disabled>Siguiente →</button></div>
+</div></div></section>
+
+<section class="panel" data-step="2"><div class="card"><div class="card-head"><span class="badge">PASO 02</span><h2>Organización y actividad implementada</h2></div><div class="card-body">
+<div class="error" id="evidenceError12">Carga las dos evidencias y completa sus explicaciones antes de continuar.</div>
+<div class="intro"><p>Presenta cómo quedó estructurado el curso y una actividad real optimizada.</p></div>
+<div id="evidenceContainer12"></div>
+<div class="actions"><button class="btn secondary" type="button" onclick="prevStep()">← Regresar</button><button class="btn primary" id="nextStep2" type="button" onclick="nextStep()" disabled>Continuar →</button></div>
+</div></div></section>
+
+<section class="panel" data-step="3"><div class="card"><div class="card-head"><span class="badge">PASO 03</span><h2>Evaluación y acompañamiento</h2></div><div class="card-body">
+<div class="error" id="evidenceError34">Carga las dos evidencias y completa sus explicaciones antes de continuar.</div>
+<div class="intro"><p>Muestra cómo haces visible la evaluación y cómo orientas o acompañas al estudiante durante el curso.</p></div>
+<div id="evidenceContainer34"></div>
+<div class="actions"><button class="btn secondary" type="button" onclick="prevStep()">← Regresar</button><button class="btn primary" id="nextStep3" type="button" onclick="nextStep()" disabled>Continuar →</button></div>
+</div></div></section>
+
+<section class="panel" data-step="4"><div class="card"><div class="card-head"><span class="badge">PASO 04</span><h2>Mejora basada en datos y cierre</h2></div><div class="card-body">
+<div class="error" id="finalError">Completa el análisis, la reflexión y todos los criterios de revisión antes de finalizar.</div>
+<div class="intro"><p>Integra el aprendizaje del Módulo 2: resume una situación identificada mediante Canvas Analytics y explica cómo la convertiste en una decisión de mejora.</p></div>
+
+<div class="form-grid">
+<div class="field full"><label>Situación identificada mediante Canvas Analytics <span class="req">*</span></label><textarea id="situacion" placeholder="Describe brevemente qué situación detectaste."></textarea></div>
+<div class="field"><label>Indicadores utilizados <span class="req">*</span></label><textarea class="compact" id="indicadores" placeholder="¿Qué datos o reportes sustentaron tu lectura?"></textarea></div>
+<div class="field"><label>Acción de mejora aplicada o priorizada <span class="req">*</span></label><textarea class="compact" id="accion" placeholder="¿Qué hiciste o decidiste incorporar?"></textarea></div>
+<div class="field full"><label>¿Cómo comprobarás su efecto? <span class="req">*</span></label><textarea class="compact" id="seguimiento" placeholder="Indica qué indicador volverás a revisar y qué cambio esperarías observar."></textarea></div>
+</div>
+
+<h3 class="section-title"><span class="num">01</span>Revisión integral</h3>
+<div class="check-grid">
+<label class="check"><input type="checkbox" class="quality" value="El estudiante puede identificar cómo comenzar y avanzar">El estudiante puede identificar cómo comenzar y avanzar.</label>
+<label class="check"><input type="checkbox" class="quality" value="Las actividades tienen instrucciones y evidencias claras">Las actividades tienen instrucciones y evidencias claras.</label>
+<label class="check"><input type="checkbox" class="quality" value="La evaluación está alineada con lo solicitado">La evaluación está alineada con lo solicitado.</label>
+<label class="check"><input type="checkbox" class="quality" value="Existen mecanismos de comunicación y acompañamiento">Existen mecanismos de comunicación y acompañamiento.</label>
+<label class="check"><input type="checkbox" class="quality" value="Las decisiones de mejora consideran información de Canvas">Las decisiones de mejora consideran información de Canvas.</label>
+<label class="check"><input type="checkbox" class="quality" value="Las evidencias corresponden a un curso real intervenido">Las evidencias corresponden a un curso real intervenido.</label>
+</div>
+
+<h3 class="section-title"><span class="num">02</span>Reflexión final</h3>
+<div class="form-grid">
+<div class="field"><label>¿Cuál fue la mejora más significativa que implementaste y por qué? <span class="req">*</span></label><textarea id="ref1"></textarea></div>
+<div class="field"><label>¿Qué aspecto continuarás monitoreando o mejorando después del curso? <span class="req">*</span></label><textarea id="ref2"></textarea></div>
+</div>
+
+<div class="actions"><button class="btn secondary" type="button" onclick="prevStep()">← Regresar</button><button class="btn primary" id="nextStep4" type="button" onclick="nextStep()" disabled>Finalizar proyecto →</button></div>
+</div></div></section>
+
+<section class="panel" data-step="5"><div class="complete">
+<div class="complete-icon">✓</div>
+<h2>Proyecto final listo</h2>
+<p>Descarga el PDF con las evidencias y decisiones que sustentan la optimización integral de tu curso en Canvas.</p>
+<button class="btn download" type="button" onclick="downloadPDF()"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Descargar proyecto final en PDF</button>
+<div class="alert" id="uploadAlert"><strong>Importante:</strong>&nbsp;No olvides subir tu PDF final en esta misma sección de tarea para poder ser evaluado y terminar el curso.</div>
+<div class="actions"><button class="btn secondary" type="button" onclick="prevStep()">← Revisar respuestas</button><span></span></div>
+</div></section>
+
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var currentStep=1,totalSteps=5,images={1:null,2:null,3:null,4:null};
+
+var evData=[
+{n:1,title:"Organización y navegación",chip:"Estructura",hint:"Muestra la página de inicio, un módulo o la secuencia principal del curso.",fields:[["obs1","¿Qué optimizaste?","Describe brevemente el cambio realizado."],["impacto1","¿Cómo mejora la experiencia del estudiante?","Explica cómo facilita el inicio, la navegación o el avance."]]},
+{n:2,title:"Actividad optimizada",chip:"Aplicación",hint:"Muestra una actividad real con su consigna, evidencia y condiciones principales.",fields:[["obs2","¿Qué actividad presentas?","Describe brevemente la actividad implementada."],["impacto2","¿Qué mejoraste y cómo orienta al estudiante?","Explica qué cambió en la consigna o estructura y cómo ayuda a comprender qué hacer."]]},
+{n:3,title:"Evaluación implementada",chip:"Evaluación",hint:"Muestra una rúbrica, foro, tarea evaluada u otro mecanismo de evaluación.",fields:[["obs3","¿Qué herramienta de evaluación se observa?","Identifica la herramienta o mecanismo presentado."],["impacto3","¿Cómo está alineada con el desempeño esperado?","Explica cómo hace visibles los criterios o expectativas."]]},
+{n:4,title:"Comunicación y acompañamiento",chip:"Seguimiento",hint:"Muestra un anuncio, orientación, retroalimentación o mecanismo de acompañamiento.",fields:[["obs4","¿Qué evidencia se observa?","Describe brevemente el recurso o mecanismo presentado."],["impacto4","¿Cómo contribuye al seguimiento o autonomía?","Explica cómo ayuda al estudiante a comprender, avanzar o recibir orientación."]]}
+];
+
+function evidenceHTML(d){
+var fields=d.fields.map(function(f){
+return '<div class="field"><label for="'+f[0]+'">'+f[1]+' <span class="req">*</span></label><textarea id="'+f[0]+'" placeholder="'+f[2]+'"></textarea></div>';
+}).join("");
+return '<article class="evidence"><div class="ev-head"><div><small>Evidencia 0'+d.n+'</small><h3>'+d.title+'</h3></div><span class="chip">'+d.chip+'</span></div><div class="ev-body"><div class="upload" id="zone'+d.n+'" onclick="triggerFile('+d.n+')"><input id="file'+d.n+'" type="file" accept="image/png,image/jpeg,image/webp"><div class="empty" id="empty'+d.n+'"><strong>Arrastra tu captura aquí o selecciónala</strong><span>'+d.hint+'</span></div><div class="preview" id="previewWrap'+d.n+'"><img id="preview'+d.n+'" alt="Vista previa de la evidencia '+d.n+'"><div class="preview-actions"><button class="mini" type="button" onclick="event.stopPropagation();triggerFile('+d.n+')">Cambiar imagen</button><button class="mini danger" type="button" onclick="event.stopPropagation();removeImage('+d.n+')">Eliminar</button></div></div></div><div style="margin-top:16px">'+fields+'</div></div></article>';
+}
+document.getElementById("evidenceContainer12").innerHTML=evData.filter(function(d){return d.n<=2;}).map(evidenceHTML).join("");
+document.getElementById("evidenceContainer34").innerHTML=evData.filter(function(d){return d.n>=3;}).map(evidenceHTML).join("");
+
+function value(id){var el=document.getElementById(id);return el?el.value.trim():"";}
+function setError(id,show){document.getElementById(id).classList.toggle("show",show);}
+function emailOk(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function marked(cls,min){return document.querySelectorAll("."+cls+":checked").length>=min;}
+function markedValues(cls){return Array.from(document.querySelectorAll("."+cls+":checked")).map(function(c){return c.value;});}
+
+function stepComplete(step){
+if(step===1){
+return !!(value("nombres")&&value("apellidos")&&value("correo")&&emailOk(value("correo"))&&value("curso")&&value("area")&&value("contexto")&&marked("scope",3));
+}
+if(step===2){
+return !!(images[1]&&value("obs1")&&value("impacto1")&&images[2]&&value("obs2")&&value("impacto2"));
+}
+if(step===3){
+return !!(images[3]&&value("obs3")&&value("impacto3")&&images[4]&&value("obs4")&&value("impacto4"));
+}
+if(step===4){
+return !!(value("situacion")&&value("indicadores")&&value("accion")&&value("seguimiento")&&marked("quality",6)&&value("ref1")&&value("ref2"));
+}
+return true;
+}
+
+function updateNavButtons(){
+for(var step=1;step<=4;step++){
+var btn=document.getElementById("nextStep"+step);
+if(btn)btn.disabled=!stepComplete(step);
+}
+}
+
+function validate(step){
+if(step===1){
+var ok=value("nombres")&&value("apellidos")&&value("correo")&&emailOk(value("correo"))&&value("curso")&&value("area")&&value("contexto")&&marked("scope",3);
+setError("identityError",!ok);return !!ok;
+}
+if(step===2){
+var ok12=images[1]&&value("obs1")&&value("impacto1")&&images[2]&&value("obs2")&&value("impacto2");
+setError("evidenceError12",!ok12);return !!ok12;
+}
+if(step===3){
+var ok34=images[3]&&value("obs3")&&value("impacto3")&&images[4]&&value("obs4")&&value("impacto4");
+setError("evidenceError34",!ok34);return !!ok34;
+}
+if(step===4){
+var ok4=value("situacion")&&value("indicadores")&&value("accion")&&value("seguimiento")&&marked("quality",6)&&value("ref1")&&value("ref2");
+setError("finalError",!ok4);return !!ok4;
+}
+return true;
+}
+
+function showStep(step){
+currentStep=Math.max(1,Math.min(totalSteps,step));
+document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("active",Number(p.getAttribute("data-step"))===currentStep);});
+document.getElementById("progressLabel").textContent="Paso "+currentStep+" de "+totalSteps;
+document.getElementById("progressFill").style.width=((currentStep/totalSteps)*100)+"%";
+setTimeout(function(){document.querySelector(".progress-card").scrollIntoView({behavior:"smooth",block:"start"});},50);
+}
+window.nextStep=function(){if(!validate(currentStep))return;showStep(currentStep+1);};
+window.prevStep=function(){showStep(currentStep-1);};
+window.triggerFile=function(n){document.getElementById("file"+n).click();};
+window.removeImage=function(n){images[n]=null;document.getElementById("file"+n).value="";document.getElementById("previewWrap"+n).classList.remove("show");document.getElementById("empty"+n).style.display="block";updateNavButtons();};
+
+function compress(file,cb){
+var r=new FileReader();
+r.onload=function(e){
+var img=new Image();
+img.onload=function(){
+var maxW=1250,maxH=800,s=Math.min(1,maxW/img.width,maxH/img.height),w=Math.round(img.width*s),h=Math.round(img.height*s),c=document.createElement("canvas");
+c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",.76));
+};img.src=e.target.result;
+};r.readAsDataURL(file);
+}
+function bind(n){
+var input=document.getElementById("file"+n),zone=document.getElementById("zone"+n);
+input.addEventListener("change",function(){
+if(!input.files||!input.files[0])return;
+var f=input.files[0];
+if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert("Selecciona una imagen JPG, PNG o WEBP.");return;}
+compress(f,function(url){images[n]=url;document.getElementById("preview"+n).src=url;document.getElementById("previewWrap"+n).classList.add("show");document.getElementById("empty"+n).style.display="none";updateNavButtons();});
+});
+["dragenter","dragover"].forEach(function(evt){zone.addEventListener(evt,function(e){e.preventDefault();zone.classList.add("dragover");});});
+["dragleave","drop"].forEach(function(evt){zone.addEventListener(evt,function(e){e.preventDefault();zone.classList.remove("dragover");});});
+zone.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(!f||!f[0])return;var dt=new DataTransfer();dt.items.add(f[0]);input.files=dt.files;input.dispatchEvent(new Event("change"));});
+}
+[1,2,3,4].forEach(bind);
+
+document.addEventListener("input",function(e){
+if(e.target.matches("input,textarea,select"))updateNavButtons();
+});
+document.addEventListener("change",function(e){
+if(e.target.matches("input,textarea,select"))updateNavButtons();
+});
+
+function header(doc,title,sub){
+doc.setFillColor(35,31,32);doc.rect(0,0,210,30,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.text("SISE",15,13);doc.setFontSize(12);doc.text(title,45,12);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(255,178,201);doc.text(sub,45,19);doc.setDrawColor(255,0,80);doc.setLineWidth(1.5);doc.line(15,33,195,33);
+}
+function footer(doc,p){doc.setDrawColor(230,220,224);doc.line(15,282,195,282);doc.setFontSize(8);doc.setTextColor(110,100,104);doc.text("Canvas LMS para docentes · Proyecto final",15,287);doc.text("Página "+p,195,287,{align:"right"});}
+function newPage(doc,ref,title,sub){footer(doc,ref.value);doc.addPage();ref.value++;header(doc,title,sub);return 43;}
+function ensure(doc,y,need,ref,title,sub){return y+need>277?newPage(doc,ref,title,sub):y;}
+function sec(doc,t,y,ref,title,sub){y=ensure(doc,y,16,ref,title,sub);doc.setFillColor(255,240,245);doc.roundedRect(15,y-5,180,11,2,2,"F");doc.setTextColor(255,0,80);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(t,19,y+2);return y+12;}
+function block(doc,label,text,y,ref,title,sub){
+var l1=doc.splitTextToSize(label,180),l2=doc.splitTextToSize(text||"Sin respuesta",170),need=l1.length*4.5+l2.length*4.5+16;y=ensure(doc,y,need,ref,title,sub);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(35,31,32);doc.text(l1,15,y);y+=l1.length*4.5+2;var h=Math.max(18,l2.length*4.5+9);doc.setFillColor(250,248,249);doc.setDrawColor(232,223,226);doc.roundedRect(15,y,180,h,2,2,"FD");doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(85,78,81);doc.text(l2,20,y+7);return y+h+7;
+}
+function image(doc,url,y,ref,title,sub){
+var p=doc.getImageProperties(url),s=Math.min(180/p.width,88/p.height),w=p.width*s,h=p.height*s;y=ensure(doc,y,h+10,ref,title,sub);doc.setDrawColor(225,216,219);doc.roundedRect(15,y,180,h+6,2,2,"S");doc.addImage(url,"JPEG",15+(180-w)/2,y+3,w,h,"","FAST");return y+h+11;
+}
+function addChecks(doc,items,y,ref,title,sub){
+items.forEach(function(item){
+y=ensure(doc,y,12,ref,title,sub);doc.setFillColor(19,138,91);doc.circle(19,y-1,2.2,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text("✓",19,y+1,{align:"center"});doc.setTextColor(70,64,66);doc.setFont("helvetica","normal");doc.setFontSize(9);var lines=doc.splitTextToSize(item,165);doc.text(lines,25,y+1);y+=Math.max(8,lines.length*4.2+2);
+});return y+3;
+}
+
+window.downloadPDF=function(){
+if(!validate(1)||!validate(2)||!validate(3)||!validate(4)){alert("Completa todos los datos, evidencias y reflexiones antes de descargar.");return;}
+if(!window.jspdf||!window.jspdf.jsPDF){alert("No fue posible cargar el generador de PDF.");return;}
+
+var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"}),title="OPTIMIZACIÓN INTEGRAL DE UN CURSO CANVAS",sub="Proyecto final",ref={value:1},y=43;
+header(doc,title,sub);
+
+doc.setFillColor(255,240,245);doc.roundedRect(15,y,180,60,3,3,"F");doc.setTextColor(35,31,32);doc.setFont("helvetica","bold");doc.setFontSize(10);
+["Participante","Correo","Curso","Área","Fecha"].forEach(function(t,i){doc.text(t,20,y+9+i*12)});
+doc.setFont("helvetica","normal");
+[value("nombres")+" "+value("apellidos"),value("correo"),value("curso"),value("area"),new Date().toLocaleDateString("es-PE")].forEach(function(t,i){doc.text(doc.splitTextToSize(t,135),52,y+9+i*12)});
+y+=70;
+
+y=block(doc,"Contexto del curso",value("contexto"),y,ref,title,sub);
+y=sec(doc,"ALCANCE DE LA OPTIMIZACIÓN",y,ref,title,sub);
+y=addChecks(doc,markedValues("scope"),y,ref,title,sub);
+
+evData.forEach(function(d){
+y=sec(doc,"EVIDENCIA "+d.n+" · "+d.title.toUpperCase(),y,ref,title,sub);
+y=image(doc,images[d.n],y,ref,title,sub);
+y=block(doc,d.fields[0][1],value(d.fields[0][0]),y,ref,title,sub);
+y=block(doc,d.fields[1][1],value(d.fields[1][0]),y,ref,title,sub);
+});
+
+y=sec(doc,"MEJORA BASADA EN DATOS",y,ref,title,sub);
+y=block(doc,"Situación identificada mediante Canvas Analytics",value("situacion"),y,ref,title,sub);
+y=block(doc,"Indicadores utilizados",value("indicadores"),y,ref,title,sub);
+y=block(doc,"Acción de mejora aplicada o priorizada",value("accion"),y,ref,title,sub);
+y=block(doc,"¿Cómo comprobarás su efecto?",value("seguimiento"),y,ref,title,sub);
+
+y=sec(doc,"REVISIÓN INTEGRAL",y,ref,title,sub);
+y=addChecks(doc,markedValues("quality"),y,ref,title,sub);
+
+y=sec(doc,"REFLEXIÓN FINAL",y,ref,title,sub);
+y=block(doc,"¿Cuál fue la mejora más significativa que implementaste y por qué?",value("ref1"),y,ref,title,sub);
+y=block(doc,"¿Qué aspecto continuarás monitoreando o mejorando después del curso?",value("ref2"),y,ref,title,sub);
+
+footer(doc,ref.value);
+
+var name=(value("apellidos")+"_"+value("nombres")+"_Proyecto_Final_Optimizacion_Canvas").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]+/g,"_");
+doc.save(name+".pdf");
+
+document.getElementById("uploadAlert").classList.add("show");
+setTimeout(function(){
+var alertBox=document.getElementById("uploadAlert");
+if(alertBox)alertBox.scrollIntoView({behavior:"smooth",block:"center"});
+},80);
+};
+updateNavButtons();
+})();
+</script>
+</body>
+</html>
